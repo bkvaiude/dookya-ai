@@ -1,0 +1,103 @@
+# =============================================================================
+# dookya-ai — Docker Compose
+# =============================================================================
+#
+# Services:
+#   qdrant   — Vector database (official image, persistent storage)
+#   rag-app  — Python RAG pipeline (our Dockerfile, GPU-enabled)
+#
+# Ollama stays on HOST intentionally:
+#   Ollama with GPU passthrough in Docker on WSL2 requires NVIDIA Container
+#   Toolkit setup and adds complexity. Since Ollama is already running on
+#   the host and accessible at host.docker.internal:11434, we use that.
+#
+# Usage:
+#   First run (download models, start everything):
+#     docker compose up
+#
+#   Subsequent runs (models already cached, instant start):
+#     docker compose up
+#
+#   Run a specific script:
+#     docker compose run rag-app python docs/phase-1-rag-foundations/milestone-5-retrieval/example.py
+#
+#   Shell into the container:
+#     docker compose run rag-app bash
+#
+# =============================================================================
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # Qdrant — Vector Database
+  # ---------------------------------------------------------------------------
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: dookya-qdrant
+    ports:
+      - "6333:6333"   # REST API
+      - "6334:6334"   # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage   # Persistent — data survives restarts
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # RAG App — Python environment with PyTorch 2.6 + CUDA 12.4
+  # ---------------------------------------------------------------------------
+  rag-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dookya-rag-app
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    environment:
+      # Qdrant: use the service name, not localhost
+      - QDRANT_URL=http://qdrant:6333
+
+      # Ollama: running on host, access via special Docker DNS
+      - OLLAMA_HOST=http://host.docker.internal:11434
+
+      # HuggingFace: offline mode by default (models loaded from mounted cache)
+      # Set to 0 if you need to download new models
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+
+      # Optional: set your HF token to avoid rate limits when HF_HUB_OFFLINE=0
+      - HF_TOKEN=${HF_TOKEN:-}
+
+    volumes:
+      # Mount host HF cache → container sees already-downloaded models
+      # This is the KEY fix: no re-downloads, instant startup
+      - ~/.cache/huggingface:/root/.cache/huggingface
+
+      # Mount source code for live editing without rebuild
+      - .:/app
+
+    # GPU support (WSL2 + NVIDIA Container Toolkit required)
+    # Install toolkit: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    # Keep container running for interactive use
+    stdin_open: true
+    tty: true
+    command: bash   # Override CMD — use `docker compose run rag-app python ...`
+
+# ---------------------------------------------------------------------------
+# Named volumes
+# ---------------------------------------------------------------------------
+volumes:
+  qdrant_data:
+    name: dookya-qdrant-data   # Persists between `docker compose down` & up

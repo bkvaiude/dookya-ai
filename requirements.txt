@@ -1,0 +1,12 @@
+# -----------------------------------------------------------------------
+# dookya-ai Phase 1 — Pinned Requirements
+# -----------------------------------------------------------------------
+# torch / torchvision / torchaudio are NOT listed here.
+# They come pre-installed in the pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
+# base image, which matches our working host setup (torch 2.6.0+cu124).
+# -----------------------------------------------------------------------
+
+qdrant-client==1.18.0
+sentence-transformers==5.6.0
+transformers==5.12.1
+ollama==0.6.2
