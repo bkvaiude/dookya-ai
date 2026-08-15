@@ -7,11 +7,12 @@ GOAL: Take structured tool output and generate a clear, grounded natural
 This is the "observation → response" step that most tutorials skip.
 
 Prerequisites:
-    - Ollama running: ollama serve
-    - pip install ollama
+    1. Ollama running: ollama serve   (separate terminal)
+    2. qwen3:8b pulled: ollama pull qwen3:8b
+    ✔ All packages installed in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-3-tool-calling/milestone-4-tool-results-to-answer/example.py
 """
 
 import json

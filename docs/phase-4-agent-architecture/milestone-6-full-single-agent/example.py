@@ -17,13 +17,13 @@ All lessons from Phases 1-4 applied:
   ✓ Qwen3 thinking field skipped in streaming
 
 Prerequisites:
-    - Qdrant running: docker run -d -p 6333:6333 qdrant/qdrant
-    - Ollama running: ollama serve
-    - Bike data already ingested (Phase 1 M4)
-    - pip install ollama qdrant-client sentence-transformers rank-bm25
+    1. Qdrant running with bike_reviews: docker start qdrant
+    2. Ollama running: ollama serve   (separate terminal)
+    3. qwen3:8b pulled: ollama pull qwen3:8b
+    ✔ All packages installed in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-4-agent-architecture/milestone-6-full-single-agent/example.py
 """
 
 import sys, os, json, time, uuid

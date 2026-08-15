@@ -13,11 +13,13 @@ Lessons applied:
   ✓ Retry up to 2x before giving up on a step
 
 Prerequisites:
-    - Qdrant running with bike_reviews collection
-    - pip install qdrant-client sentence-transformers
+    1. Qdrant running with bike_reviews: docker start qdrant
+    2. Ollama running: ollama serve   (separate terminal)
+    3. qwen3:8b pulled: ollama pull qwen3:8b
+    ✔ All packages installed in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-4-agent-architecture/milestone-4-multi-step-execution/example.py
 """
 
 import sys, os, time

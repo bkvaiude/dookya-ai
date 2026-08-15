@@ -5,11 +5,12 @@ GOAL: Route 3 tools correctly — handle ambiguous queries, validate tool calls,
       implement fallback strategies, and measure routing accuracy.
 
 Prerequisites:
-    - Ollama running with qwen3:8b
-    - pip install ollama
+    1. Ollama running: ollama serve   (separate terminal)
+    2. qwen3:8b pulled: ollama pull qwen3:8b
+    ✔ All packages installed in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-3-tool-calling/milestone-3-multi-tool-router/example.py
 """
 
 import json

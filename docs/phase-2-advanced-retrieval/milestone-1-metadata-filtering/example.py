@@ -5,12 +5,12 @@ GOAL: Use Qdrant payload filters to narrow the search space before
       vector similarity runs. Safer, faster, more precise retrieval.
 
 Prerequisites:
-    - Qdrant running: docker run -d -p 6333:6333 qdrant/qdrant
-    - Milestone 4 from Phase 1 run (bike_reviews collection populated)
-    - pip install qdrant-client sentence-transformers
+    1. Qdrant running       : docker start qdrant
+    2. bike_reviews in Qdrant: run Phase 1 M4 first
+    ✔ All packages installed in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-2-advanced-retrieval/milestone-1-metadata-filtering/example.py
 """
 
 from sentence_transformers import SentenceTransformer

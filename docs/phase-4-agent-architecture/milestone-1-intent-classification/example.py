@@ -11,11 +11,12 @@ Lessons applied:
   ✓ Bike name in all context strings
 
 Prerequisites:
-    - Ollama running: ollama serve
-    - pip install ollama
+    1. Ollama running: ollama serve   (separate terminal)
+    2. qwen3:8b pulled: ollama pull qwen3:8b
+    ✔ All packages installed in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-4-agent-architecture/milestone-1-intent-classification/example.py
     (or from project root: pipenv run python docs/phase-4-agent-architecture/milestone-1-intent-classification/example.py)
 """
 

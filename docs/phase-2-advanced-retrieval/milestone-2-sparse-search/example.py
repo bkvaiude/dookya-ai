@@ -5,11 +5,12 @@ GOAL: Implement BM25 keyword search from scratch.
       Understand how it finds exact terms that dense embeddings miss.
       Compare BM25 vs Dense results side-by-side.
 
-Install:
-    pip install rank-bm25
+Prerequisites:
+    ✅ No services needed — pure in-memory BM25.
+    ⚠️  One new package: pipenv run pip install rank-bm25
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-2-advanced-retrieval/milestone-2-sparse-search/example.py
 """
 
 import re

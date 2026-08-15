@@ -7,12 +7,13 @@ GOAL: Wire the LLM's tool call output directly into Qdrant retrieval.
 This milestone connects Phase 2 retrieval with Phase 3 tool calling.
 
 Prerequisites:
-    - Qdrant running with bike_reviews collection (Phase 1 M4)
-    - Ollama running with qwen3:8b
-    - pip install ollama qdrant-client sentence-transformers rank-bm25
+    1. Qdrant running with bike_reviews: docker start qdrant
+    2. Ollama running: ollama serve   (separate terminal)
+    3. qwen3:8b pulled: ollama pull qwen3:8b
+    ✔ All packages installed in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-3-tool-calling/milestone-2-single-tool-review-search/example.py
 """
 
 import json

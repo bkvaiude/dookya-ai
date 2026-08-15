@@ -5,12 +5,13 @@ GOAL: Wire everything into one class — route → execute → answer.
       This is the Phase 3 success criteria deliverable.
 
 Prerequisites:
-    - Qdrant running with bike_reviews collection (Phase 1 M4)
-    - Ollama running: ollama serve
-    - pip install ollama qdrant-client sentence-transformers
+    1. Qdrant running with bike_reviews: docker start qdrant
+    2. Ollama running: ollama serve   (separate terminal)
+    3. qwen3:8b pulled: ollama pull qwen3:8b
+    ✔ All packages installed in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-3-tool-calling/milestone-5-full-tool-pipeline/example.py
 """
 
 import json

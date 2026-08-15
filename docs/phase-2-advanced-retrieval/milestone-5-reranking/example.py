@@ -7,13 +7,14 @@ GOAL: Use a cross-encoder to re-score hybrid retrieval candidates
 The cross-encoder sees (query, doc) together — much more accurate than
 the bi-encoder which encodes them separately.
 
-Install (already have sentence-transformers):
-    pip install sentence-transformers
+Prerequisites:
+    1. Qdrant running: docker start qdrant
+    2. Phase 1 M4 data in Qdrant
+    ✔ sentence-transformers already installed in pipenv
+    ⚠️  First run downloads cross-encoder model (~80MB, one-time)
 
-Run:
-    python example.py
-
-First run downloads cross-encoder model (~80MB).
+Run from the project root:
+    pipenv run python docs/phase-2-advanced-retrieval/milestone-5-reranking/example.py
 """
 
 import time

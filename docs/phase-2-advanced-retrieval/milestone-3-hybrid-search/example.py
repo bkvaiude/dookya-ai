@@ -5,15 +5,14 @@ GOAL: Combine dense (BGE-M3) and sparse (BM25) retrieval results
       using Reciprocal Rank Fusion — no new Qdrant collection needed.
       Understand WHY hybrid consistently beats either method alone.
 
-Install:
-    pip install rank-bm25 sentence-transformers qdrant-client
-
-Run:
-    python example.py
-
 Prerequisites:
-    - Qdrant running with bike_reviews collection (Phase 1 M4)
-    - BGE-M3 model cached
+    1. Qdrant running with bike_reviews collection: docker start qdrant
+    2. Phase 1 M4 already run (data in Qdrant)
+    3. rank-bm25 installed: pipenv run pip install rank-bm25
+    ✔ BGE-M3 model already cached
+
+Run from the project root:
+    pipenv run python docs/phase-2-advanced-retrieval/milestone-3-hybrid-search/example.py
 """
 
 import re

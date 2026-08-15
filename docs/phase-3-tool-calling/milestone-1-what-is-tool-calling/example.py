@@ -1,15 +1,17 @@
 """
 Milestone 1 — What is Tool Calling?
 ======================================
-GOAL: Understand tool schemas, structured JSON output, and how the LLM
-      decides which tool to invoke. No retrieval yet — pure decision making.
+GOAL: Understand tool schemas, structured JSON output,
+      and how the LLM decides which tool to invoke.
+      No retrieval yet — pure decision making.
 
 Prerequisites:
-    - Ollama running: ollama serve
-    - pip install ollama
+    1. Ollama running: ollama serve   (separate terminal)
+    2. qwen3:8b pulled: ollama pull qwen3:8b
+    ✔ All packages installed in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-3-tool-calling/milestone-1-what-is-tool-calling/example.py
 """
 
 import json

@@ -12,11 +12,12 @@ Lessons applied:
   ✓ Error state as first-class citizen
 
 Prerequisites:
-    - Ollama running (for intent classification demo)
-    - pip install ollama
+    1. Ollama running: ollama serve   (separate terminal)
+    2. qwen3:8b pulled: ollama pull qwen3:8b
+    ✔ All packages installed in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-4-agent-architecture/milestone-2-agent-state/example.py
 """
 
 import sys, os, time, uuid

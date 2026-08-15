@@ -5,14 +5,16 @@ GOAL:
   Part A — Stream LLM tokens in real-time so users see progress immediately
   Part B — Expand one query into multiple variants to improve recall
 
-Prerequisites:
-    - Ollama running: ollama serve
-    - Qwen3 pulled:  ollama pull qwen3:8b
-    - Qdrant running with bike_reviews collection (Phase 1 M4)
-    - pip install ollama qdrant-client sentence-transformers rank-bm25
+Prerequisites (ALL required):
+    1. Qdrant running          : docker start qdrant
+    2. bike_reviews in Qdrant  : Phase 1 M4 already run
+    3. Ollama running          : ollama serve   (separate terminal)
+    4. qwen3:8b pulled         : ollama pull qwen3:8b
+    5. rank-bm25 installed     : pipenv run pip install rank-bm25
+    ✔ All other packages already in pipenv
 
-Run:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-2-advanced-retrieval/milestone-6-streaming-multiquery/example.py
 """
 
 import re

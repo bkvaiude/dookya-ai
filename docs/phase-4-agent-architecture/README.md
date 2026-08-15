@@ -1,29 +1,6 @@
 # Phase 4 — Agent Architecture
 
-> **Prerequisite**: Phase 3 complete — LLM can route and call tools automatically.
-
----
-
-## Lessons Learned from Phases 1-3 (Applied Throughout)
-
-| Phase | Lesson | Applied in Phase 4 |
-|---|---|---|
-| Phase 1 | `query_points()` not `search()` — deprecated | ✅ All retrieval uses `query_points()` |
-| Phase 1 | `bike_name` must be in context text, not just metadata | ✅ All prompts include it in text |
-| Phase 2 | Score threshold `0.4–0.7` is the sweet spot | ✅ Default `score_threshold=0.5` |
-| Phase 2 | `normalize_embeddings=True` for cosine similarity | ✅ Always applied |
-| Phase 3 | `format="json"` + `temperature=0` for decisions | ✅ All agent nodes use this |
-| Phase 3 | Bike name normalization before Qdrant lookup | ✅ `normalize_bike()` in shared utils |
-| Phase 3 | Qwen3 has `thinking` field — skip in streaming | ✅ Handled in response node |
-| **NEW** | **Log execution time at EVERY step** | ✅ `StepTimer` in every milestone |
-
----
-
-## Goal
-
-Phase 3 gives us: _"1 tool call per query."_
-
-Phase 4 gives us: _"A stateful agent that plans multiple steps, tracks what it did, recovers from errors, and routes intelligently."_
+> **Goal**: Build a stateful, multi-step agent. Phase 3 gave us 1 tool call. Phase 4 gives us a full agent that plans, executes multiple steps, tracks state, and logs every millisecond.
 
 ---
 
@@ -36,80 +13,138 @@ Phase 3 (1 call, 1 tool):
 
 Phase 4 (multi-step agent):
   User: "Compare R15 vs Apache, then recommend which is better for city"
-  → IntentAgent: {intent="compare_then_recommend", bikes=["R15","Apache"], use_case="city"}
-  → PlannerAgent: steps=[compare_bikes, filter_city_use, recommend]
+  → IntentAgent:   {intent="compare_then_recommend", bikes=["R15","Apache"], use_case="city"}
+  → PlannerAgent:  steps=[compare_bikes, filter_city_use, recommend]
   → ExecutorAgent: runs each step, stores results in AgentState
   → ResponseAgent: reads full state, writes coherent final answer
+  → ExecutionTrace: every step logged with timing
 ```
+
+---
+
+## ⚡ Before You Start
+
+> **All milestones need Ollama. M4, M6 also need Qdrant.**
+
+```bash
+# 1. Start services
+docker start qdrant       # Qdrant (M4, M6 only)
+ollama serve              # Ollama (all milestones — separate terminal)
+
+# 2. Verify environment
+cd ~/projects/highguts/dookya-ai
+pipenv run python docs/healthcheck.py
+```
+
+📖 **First-time setup:** [docs/SETUP.md](../SETUP.md)
+
+---
+
+## What Each Milestone Needs
+
+| Milestone | Qdrant + data? | Ollama? | New packages? |
+|---|---|---|---|
+| M1 — Intent Classification | ❌ No | ✅ `ollama serve` | ❌ No |
+| M2 — Agent State | ❌ No | ✅ Yes | ❌ No |
+| M3 — Planning Node | ❌ No | ✅ Yes | ❌ No |
+| M4 — Multi-Step Execution | ✅ Yes | ✅ Yes | ❌ No |
+| M5 — Performance Logger | ❌ No (simulated) | ❌ No | ❌ No |
+| M6 — Full Single Agent | ✅ Yes | ✅ Yes | ❌ No |
+
+> ✔ All packages already installed in pipenv.
+
+---
+
+## How to Run Any Example
+
+```bash
+# Always from the project root:
+cd ~/projects/highguts/dookya-ai
+
+pipenv run python docs/phase-4-agent-architecture/milestone-1-intent-classification/example.py
+pipenv run python docs/phase-4-agent-architecture/milestone-2-agent-state/example.py
+pipenv run python docs/phase-4-agent-architecture/milestone-3-planning-node/example.py
+pipenv run python docs/phase-4-agent-architecture/milestone-4-multi-step-execution/example.py
+pipenv run python docs/phase-4-agent-architecture/milestone-5-performance-logger/example.py
+pipenv run python docs/phase-4-agent-architecture/milestone-6-full-single-agent/example.py
+```
+
+> ⚠️ **Important:** Run from the **project root** — `shared/timer.py` and `shared/constants.py` are resolved relative to it.
+
+---
+
+## Learning Objectives
+
+By the end of Phase 4, you will understand:
+
+| Concept | What You Will Know |
+|---|---|
+| Intent Classification | Rich intent objects vs simple tool names |
+| Agent State | Typed dataclass carrying all info through an agent turn |
+| Planning Node | Agent writes a JSON plan before executing |
+| Multi-Step Execution | Sequential tool calls with state passing |
+| StepTimer / ExecutionTrace | Observability before LangSmith (Phase 7) |
+| Full Agent | Intent → Plan → Execute → Respond, all in one class |
 
 ---
 
 ## Baby Steps — 6 Milestones
 
-| # | Milestone | Core Concept | New Skill |
+| # | Milestone | Core Concept | Key Learning |
 |---|---|---|---|
-| **M1** | Intent Classification | Classify query into intent types (not just tool names) | Structured intent schema |
-| **M2** | Agent State | `AgentState` dataclass — memory within one turn | State machine thinking |
-| **M3** | Planning Node | Agent writes a plan before executing | Multi-step planning |
-| **M4** | Multi-Step Execution | Execute the plan step-by-step, update state | Sequential tool calls |
-| **M5** | Performance Logger | Time every step — `StepTimer`, `ExecutionTrace` | Observability |
-| **M6** | Full Single Agent | Wire all nodes into one `BikeAgent` class | End-to-end agent |
+| **M1** | Intent Classification | Detect query type + confidence | `format="json"` + `temperature=0` |
+| **M2** | Agent State | `AgentState` dataclass | State machine thinking |
+| **M3** | Planning Node | Write plan before executing | Fast-path vs LLM-planned |
+| **M4** | Multi-Step Execution | Run plan step-by-step | `query_points()`, retry logic |
+| **M5** | Performance Logger | `StepTimer` + `ExecutionTrace` | Observability pattern |
+| **M6** | Full Single Agent | Wire all nodes → `BikeAgent` | End-to-end agent |
 
----
-
-## Phase 4 Success Criteria
-
-From the PRD:
-
-> **Agent successfully routes requests.**
-
-Test queries (the agent must handle all):
-
-| Query | Expected Path |
-|---|---|
-| "What do owners complain about Hunter 350?" | intent→review_search → retrieve → respond |
-| "Compare R15 vs Apache RTR 310" | intent→comparison → compare → respond |
-| "Best sports bike under 2 lakh" | intent→recommendation → product_search → respond |
-| "Is Hunter 350 good for city? And what are alternatives?" | intent→multi_step → review + recommend → respond |
+Each milestone has:
+- 📖 `concept.md` — read this first
+- 🧪 `example.py` — run this second
+- ✅ Success check + timing table in the output
 
 ---
 
 ## Performance Logging (Built Into Every Example)
 
-Every `example.py` in Phase 4 uses a `StepTimer`:
+Every `example.py` uses `StepTimer` — no exceptions:
 
 ```python
-timer = StepTimer()
+from shared.timer import StepTimer
 
-with timer.step("intent_classification"):
-    intent = classify_intent(query)          # → logged: 1,240ms
+timer = StepTimer("my_pipeline")
 
-with timer.step("tool_execution"):
-    results = execute_tool(intent)           # → logged: 85ms
+with timer.step("intent_classification", model="qwen3:8b"):
+    intent = classify_intent(query)       # → logged: 1,240ms
 
-with timer.step("response_generation"):
-    answer = generate_response(results)      # → logged: 47,320ms
+with timer.step("qdrant_retrieve"):
+    results = client.query_points(...)    # → logged: 85ms
+
+with timer.step("llm_answer"):
+    answer = generate_response(results)   # → logged: 47,320ms
 
 timer.report()
 # ┌─────────────────────────┬──────────────┬──────────┐
-# │ Step                    │ Time         │ % Total  │
-# ├─────────────────────────┼──────────────┼──────────┤
-# │ intent_classification   │ 1,240 ms     │ 2.5%     │
-# │ tool_execution          │    85 ms     │ 0.2%     │
-# │ response_generation     │ 47,320 ms    │ 97.3%    │
+# │ intent_classification   │ 1,240 ms     │  2.5%    │
+# │ qdrant_retrieve         │    85 ms     │  0.2%    │
+# │ llm_answer              │ 47,320 ms    │ 97.3%    │
 # └─────────────────────────┴──────────────┴──────────┘
+# 🐢 Bottleneck: 'llm_answer' (47,320ms)
 ```
-
-This builds the habit of observability before LangSmith arrives in Phase 7.
 
 ---
 
-## Key New Concepts
+## Phase 4 Success Criteria
 
-- **AgentState** — typed dataclass tracking everything within one agent turn
-- **Intent types** — not just tool names: `review_search`, `comparison`, `recommendation`, `multi_step`
-- **Planning node** — agent writes ordered steps as JSON before executing
-- **ExecutionTrace** — full log of steps, timings, inputs, outputs
+> **Agent successfully routes requests.**
+
+| Query | Expected Path |
+|---|---|
+| "What do owners complain about Hunter 350?" | intent→review_search → retrieve → respond |
+| "Compare R15 vs Apache RTR 310" | intent→comparison → compare → respond |
+| "Best sports bike under 2 lakh" | intent→recommendation → search → respond |
+| "Compare R15 vs Apache, best for city?" | intent→multi_step → compare + recommend → respond |
 
 ---
 
@@ -117,13 +152,13 @@ This builds the habit of observability before LangSmith arrives in Phase 7.
 
 ```
 docs/phase-4-agent-architecture/
-├── README.md
+├── README.md                              ← You are here
 ├── shared/
-│   ├── timer.py          ← StepTimer (used by ALL milestones)
-│   └── constants.py      ← shared config, bike name map
+│   ├── timer.py                           ← Read this first! Used by ALL milestones
+│   └── constants.py                       ← Shared config, bike name map
 ├── milestone-1-intent-classification/
-│   ├── concept.md
-│   └── example.py
+│   ├── concept.md                         ← Read first
+│   └── example.py                         ← Run: pipenv run python ...
 ├── milestone-2-agent-state/
 │   ├── concept.md
 │   └── example.py
@@ -145,5 +180,5 @@ docs/phase-4-agent-architecture/
 
 ## Start Here
 
-👉 First read `shared/timer.py` — you'll use it in every milestone.
+👉 First read [`shared/timer.py`](./shared/timer.py) — you'll use `StepTimer` in every milestone.  
 👉 Then: [Milestone 1 — Intent Classification](./milestone-1-intent-classification/concept.md)

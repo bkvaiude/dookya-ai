@@ -5,8 +5,12 @@ GOAL: Build a full execution trace that aggregates all step timers,
       identifies bottlenecks, and produces actionable recommendations.
       This is the local observability layer before LangSmith (Phase 7).
 
-Run:
-    python example.py  (no external services needed — all simulated)
+Prerequisites:
+    ✅ No services needed — all simulated with synthetic data.
+    ✔ All packages installed in pipenv
+
+Run from the project root:
+    pipenv run python docs/phase-4-agent-architecture/milestone-5-performance-logger/example.py
 """
 
 import sys, os, json, time

@@ -4,10 +4,13 @@ Milestone 4 — Retrieval Evaluation
 GOAL: Measure how well your retrieval system works using Precision@K,
       Recall@K, F1@K, and MRR. Compare Dense vs Hybrid.
 
-Run:
-    python example.py
+Prerequisites:
+    1. Qdrant running with bike_reviews: docker start qdrant
+    2. rank-bm25 installed: pipenv run pip install rank-bm25
+    ✔ No new packages — Python stdlib + rank_bm25 only
 
-No new dependencies — uses Python standard library + rank_bm25.
+Run from the project root:
+    pipenv run python docs/phase-2-advanced-retrieval/milestone-4-retrieval-evaluation/example.py
 """
 
 import re
