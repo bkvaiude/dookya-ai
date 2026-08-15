@@ -3,10 +3,11 @@ Milestone 1 — Data Ingestion
 =============================
 GOAL: Load bike review data from JSON and understand its structure.
 
-Run this with:
-    python example.py
+Prerequisites:
+    ✅ None — pure Python, no services needed.
 
-No external dependencies needed — just Python standard library.
+Run from the project root:
+    pipenv run python docs/phase-1-rag-foundations/milestone-1-data-ingestion/example.py
 """
 
 import json

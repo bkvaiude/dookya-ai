@@ -18,6 +18,57 @@ A system where a user can ask:
 
 ---
 
+## ⚡ Before You Start — First-Time Setup
+
+> **Do this once before running any example.**
+
+```bash
+# 1. Activate your pipenv shell (all examples run inside it)
+cd ~/projects/highguts/dookya-ai
+pipenv shell
+
+# 2. Verify your environment is healthy
+pipenv run python docs/healthcheck.py
+```
+
+📖 **Full setup guide (first time only):** [docs/SETUP.md](../SETUP.md)
+
+---
+
+## What Each Milestone Needs
+
+| Milestone | Needs Qdrant? | Needs Ollama? | Needs BGE-M3? |
+|---|---|---|---|
+| M1 — Data Ingestion | ❌ No | ❌ No | ❌ No |
+| M2 — Chunking | ❌ No | ❌ No | ❌ No |
+| M3 — Embeddings | ❌ No | ❌ No | ✅ Auto-downloads |
+| M4 — Qdrant Setup | ✅ `docker start qdrant` | ❌ No | ✅ Yes |
+| M5 — Retrieval | ✅ Yes (with data from M4) | ❌ No | ✅ Yes |
+| M6 — Prompt Construction | ✅ Yes | ✅ `ollama serve` | ✅ Yes |
+| M7 — Full RAG Pipeline | ✅ Yes | ✅ Yes | ✅ Yes |
+
+---
+
+## How to Run Any Example
+
+```bash
+# Always from the project root:
+cd ~/projects/highguts/dookya-ai
+
+# Then run with pipenv:
+pipenv run python docs/phase-1-rag-foundations/milestone-1-data-ingestion/example.py
+pipenv run python docs/phase-1-rag-foundations/milestone-2-chunking/example.py
+pipenv run python docs/phase-1-rag-foundations/milestone-3-embeddings/example.py
+pipenv run python docs/phase-1-rag-foundations/milestone-4-qdrant-setup/example.py
+pipenv run python docs/phase-1-rag-foundations/milestone-5-retrieval/example.py
+pipenv run python docs/phase-1-rag-foundations/milestone-6-prompt-construction/example.py
+pipenv run python docs/phase-1-rag-foundations/milestone-7-full-rag-pipeline/example.py
+```
+
+> ⚠️ **Important:** Run from the **project root**, not from inside the milestone folder.
+
+---
+
 ## Learning Objectives
 
 By the end of Phase 1, you will understand:
@@ -47,9 +98,9 @@ By the end of Phase 1, you will understand:
 | **M7** | Full RAG Pipeline | Wire everything together end-to-end |
 
 Each milestone has:
-- 📖 A concept explanation
-- 🧪 A standalone runnable example
-- ✅ A success check
+- 📖 `concept.md` — explains the concept (read first)
+- 🧪 `example.py` — standalone runnable code (run second)
+- ✅ Success check at the end of the output
 
 ---
 
@@ -59,8 +110,8 @@ Each milestone has:
 docs/phase-1-rag-foundations/
 ├── README.md                        ← You are here
 ├── milestone-1-data-ingestion/
-│   ├── concept.md
-│   └── example.py
+│   ├── concept.md                   ← Read this first
+│   └── example.py                   ← Run: pipenv run python ...example.py
 ├── milestone-2-chunking/
 │   ├── concept.md
 │   └── example.py
@@ -79,24 +130,6 @@ docs/phase-1-rag-foundations/
 └── milestone-7-full-rag-pipeline/
     ├── concept.md
     └── example.py
-```
-
----
-
-## Prerequisites
-
-Install these before starting:
-
-```bash
-# Python dependencies
-pip install qdrant-client sentence-transformers ollama requests
-
-# Start Qdrant (Docker)
-docker run -p 6333:6333 qdrant/qdrant
-
-# Start Ollama with Qwen3
-ollama pull qwen3:8b
-ollama serve
 ```
 
 ---

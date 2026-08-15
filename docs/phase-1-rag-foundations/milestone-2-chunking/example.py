@@ -4,10 +4,11 @@ Milestone 2 — Chunking
 GOAL: Split long bike reviews into smaller, meaningful chunks
       that can be embedded and retrieved precisely.
 
-Run this with:
-    python example.py
+Prerequisites:
+    ✅ None — pure Python, no services needed.
 
-No external dependencies needed — just Python standard library.
+Run from the project root:
+    pipenv run python docs/phase-1-rag-foundations/milestone-2-chunking/example.py
 """
 
 import re

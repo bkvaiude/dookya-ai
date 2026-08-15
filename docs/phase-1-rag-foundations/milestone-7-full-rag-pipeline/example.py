@@ -4,15 +4,15 @@ Milestone 7 — Full RAG Pipeline
 GOAL: Wire everything together — from user question to grounded LLM answer.
       This is the Phase 1 success criteria deliverable.
 
-Prerequisites:
-    1. Qdrant running: docker run -d -p 6333:6333 qdrant/qdrant
-    2. Run Milestone 4 example to populate data
-    3. Ollama running: ollama serve
-    4. Qwen3 8B pulled: ollama pull qwen3:8b
-    5. pip install qdrant-client sentence-transformers ollama
+Prerequisites (ALL required):
+    1. Qdrant running      : docker start qdrant
+    2. Data in Qdrant      : run Milestone 4 first if not done yet
+    3. Ollama running      : ollama serve   (in a separate terminal)
+    4. qwen3:8b pulled     : ollama pull qwen3:8b
+    ✔ All Python packages already installed in pipenv
 
-Run this with:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-1-rag-foundations/milestone-7-full-rag-pipeline/example.py
 
 Then try different questions!
 """

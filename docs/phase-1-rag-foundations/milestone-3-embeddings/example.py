@@ -4,13 +4,13 @@ Milestone 3 — Embeddings
 GOAL: Generate vector embeddings for bike review chunks using BGE-M3.
       Understand semantic similarity.
 
-Install dependency first:
-    pip install sentence-transformers
+Prerequisites:
+    ✅ None — no services needed.
+    ⚠️  First run downloads BGE-M3 model (~2.4GB) to ~/.cache/huggingface/
+    ⚠️  GPU recommended (RTX 3050 = ~30ms/embed, CPU = ~500ms/embed)
 
-Run this with:
-    python example.py
-
-Note: First run downloads the BGE-M3 model (~2GB). Subsequent runs are fast.
+Run from the project root:
+    pipenv run python docs/phase-1-rag-foundations/milestone-3-embeddings/example.py
 """
 
 from sentence_transformers import SentenceTransformer

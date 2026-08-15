@@ -4,12 +4,12 @@ Milestone 6 — Prompt Construction
 GOAL: Learn how to build effective RAG prompts that ground LLM responses
       in retrieved evidence and prevent hallucination.
 
-No external dependencies needed for this milestone (pure Python).
-We'll construct and compare prompts without calling the LLM yet —
-that happens in Milestone 7.
+Prerequisites:
+    ✅ None — pure Python, no services needed for this milestone.
+    (We construct prompts without calling the LLM yet — that's Milestone 7.)
 
-Run this with:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-1-rag-foundations/milestone-6-prompt-construction/example.py
 """
 
 from dataclasses import dataclass

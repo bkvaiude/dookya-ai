@@ -5,21 +5,22 @@ GOAL: Query Qdrant to retrieve the most relevant bike review chunks
       for a user's question. Understand retrieval quality.
 
 Prerequisites:
-    - Milestone 4 complete (Qdrant running with data inserted)
-    - pip install qdrant-client sentence-transformers
+    1. Qdrant running (docker start qdrant)
+    2. Milestone 4 already run — data must be in the 'bike_reviews' collection
+    ✔ All packages already installed in pipenv
 
-Run this with:
-    python example.py
+    Quick check: curl http://localhost:6333/collections
+    Should show: {"result":{"collections":[{"name":"bike_reviews"}]}}
 
-Note on "downloading" warning:
-    The HF warning about unauthenticated requests is COSMETIC — the model
-    is cached locally at ~/.cache/huggingface/hub/models--BAAI--bge-m3/
+Run from the project root:
+    pipenv run python docs/phase-1-rag-foundations/milestone-5-retrieval/example.py
+
+Note on HuggingFace warning:
+    The "unauthenticated request" warning is COSMETIC — the model is cached locally
+    at ~/.cache/huggingface/hub/models--BAAI--bge-m3/
     What you see as "slow startup" is the model being LOADED FROM DISK
     into RAM (~5-15 sec for bge-m3), not re-downloaded.
-
-    To silence the warning, set in your shell:
-        export HF_TOKEN=<your_token>   # from https://hf.co/settings/tokens
-    Or set HF_HUB_OFFLINE=1 to force fully offline mode (no HF checks).
+    Set HF_HUB_OFFLINE=1 to suppress the warning (already done below).
 """
 
 import os

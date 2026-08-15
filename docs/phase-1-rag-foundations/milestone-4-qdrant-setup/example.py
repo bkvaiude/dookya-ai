@@ -4,11 +4,13 @@ Milestone 4 — Qdrant Setup
 GOAL: Connect to Qdrant, create a collection, and store embedded bike review chunks.
 
 Prerequisites:
-    1. Start Qdrant: docker run -d -p 6333:6333 qdrant/qdrant
-    2. Install deps: pip install qdrant-client sentence-transformers
+    1. Start Qdrant:  docker start qdrant
+       (First time: docker run -d --name qdrant -p 6333:6333 qdrant/qdrant)
+    2. Verify:        curl http://localhost:6333/collections
+    ✔ All packages already installed in pipenv
 
-Run this with:
-    python example.py
+Run from the project root:
+    pipenv run python docs/phase-1-rag-foundations/milestone-4-qdrant-setup/example.py
 
 After running, visit: http://localhost:6333/dashboard to see your data!
 """
